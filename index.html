@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Portfolio Builder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-900 text-white">
+
+<div class="max-w-7xl mx-auto p-8 flex flex-col lg:flex-row gap-8">
+
+  <!-- FORM SECTION -->
+  <div class="lg:w-1/3 space-y-4">
+    <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Portfolio Builder</h1>
+    
+    <!-- Basic Info -->
+    <div class="space-y-3">
+      <input id="name" placeholder="Full Name" class="input-field">
+      <input id="title" placeholder="Title / Role" class="input-field">
+      <input id="tagline" placeholder="Tagline (for typing animation)" class="input-field">
+      <textarea id="about" placeholder="About You" class="input-field h-24"></textarea>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">💻 Skills</h3>
+      <div id="skills-list" class="space-y-2 mb-3"></div>
+      <div class="flex gap-2">
+        <input id="skill-input" placeholder="Add a skill" class="input-field flex-1">
+        <button onclick="addSkill()" class="add-btn">+</button>
+      </div>
+    </div>
+
+    <!-- Languages Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">🌐 Languages</h3>
+      <div id="languages-list" class="space-y-2 mb-3"></div>
+      <div class="space-y-2">
+        <input id="lang-name" placeholder="Language (e.g., English)" class="input-field">
+        <select id="lang-level" class="input-field">
+          <option value="">Select Proficiency</option>
+          <option value="Native">Native</option>
+          <option value="Fluent">Fluent</option>
+          <option value="Advanced">Advanced</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Basic">Basic</option>
+        </select>
+        <button onclick="addLanguage()" class="add-btn w-full">Add Language</button>
+      </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">💼 Experience</h3>
+      <div id="experience-list" class="space-y-2 mb-3"></div>
+      <div class="space-y-2">
+        <input id="exp-company" placeholder="Company" class="input-field">
+        <input id="exp-role" placeholder="Role" class="input-field">
+        <input id="exp-year" placeholder="Year (e.g., 2023-2024)" class="input-field">
+        <button onclick="addExperience()" class="add-btn w-full">Add Experience</button>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">🚀 Projects</h3>
+      <div id="projects-list" class="space-y-2 mb-3"></div>
+      <div class="space-y-2">
+        <input id="project-name" placeholder="Project Name" class="input-field">
+        <textarea id="project-desc" placeholder="Description" class="input-field h-20"></textarea>
+        <button onclick="addProject()" class="add-btn w-full">Add Project</button>
+      </div>
+    </div>
+
+    <!-- Certifications Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">🏆 Certifications</h3>
+      <div id="certifications-list" class="space-y-2 mb-3"></div>
+      <div class="space-y-2">
+        <input id="cert-name" placeholder="Certificate Name" class="input-field">
+        <input id="cert-issuer" placeholder="Issued By (Organization)" class="input-field">
+        <input id="cert-date" placeholder="Date (e.g., January 2024)" class="input-field">
+        <input id="cert-credential" placeholder="Credential Link (optional)" class="input-field">
+        <input type="file" id="cert-image" accept="image/*" class="input-field">
+        <button onclick="addCert()" class="add-btn w-full">Add Certification</button>
+      </div>
+    </div>
+
+    <!-- Education Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">🎓 Education</h3>
+      <div id="education-list" class="space-y-2 mb-3"></div>
+      <div class="space-y-2">
+        <input id="edu-school" placeholder="University / School" class="input-field">
+        <input id="edu-year" placeholder="Year (e.g., 2020-2024)" class="input-field">
+        <input id="edu-degree" placeholder="Degree / Certificate" class="input-field">
+        <button onclick="addEducation()" class="add-btn w-full">Add Education</button>
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">🔗 Social Links</h3>
+      <input id="linkedin" placeholder="LinkedIn URL" class="input-field">
+      <input id="github" placeholder="GitHub URL" class="input-field">
+      <input id="facebook" placeholder="Facebook URL (Optional)" class="input-field">
+      <input id="instagram" placeholder="Instagram URL (Optional)" class="input-field">
+    </div>
+
+    <!-- Contact -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">📧 Contact</h3>
+      <input id="email" placeholder="Email" class="input-field">
+      <input id="phone" placeholder="Phone Number" class="input-field">
+    </div>
+
+    <!-- Photo Upload -->
+    <input type="file" id="photo" accept="image/*" class="input-field">
+
+    <!-- Import Portfolio Section -->
+    <div class="glass-card p-4">
+      <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">📂 Import Portfolio</h3>
+      <p class="text-gray-400 text-sm mb-3">Upload a previously generated portfolio to edit it</p>
+      <input type="file" id="import-file" accept=".html" class="input-field">
+      <button onclick="importPortfolio()" class="add-btn w-full bg-gradient-to-r from-cyan-500 to-blue-600">Import & Edit</button>
+    </div>
+
+    <!-- Template & Actions -->
+    <select id="template" class="input-field">
+      <option value="template1">✨ Template 1 - Elegant Fade</option>
+      <option value="template2">🚀 Template 2 - Dynamic Slide</option>
+      <option value="template3">⚡ Template 3 - Bold Zoom</option>
+    </select>
+
+    <button onclick="generatePortfolio()" class="btn w-full mt-2 bg-gradient-to-r from-blue-500 to-purple-600">Generate Portfolio</button>
+    <button onclick="toggleTheme()" class="btn w-full mt-2 bg-yellow-500">Toggle Theme</button>
+  </div>
+
+  <!-- LIVE PREVIEW SECTION -->
+  <div class="lg:w-2/3">
+    <h2 class="text-xl font-bold mb-2">Live Preview</h2>
+    <div id="sections" class="space-y-6">
+      <iframe id="previewFrame" class="w-full h-[700px] border rounded-lg shadow-2xl"></iframe>
+    </div>
+
+</div>
+
+<!-- First define the add/remove functions -->
+<script>
+// Initialize array stores - attach to window for sharing
+window.skills = window.skills || [];
+window.languages = window.languages || [];
+window.experience = window.experience || [];
+window.projects = window.projects || [];
+window.certifications = window.certifications || [];
+window.education = window.education || [];
+
+// Add functions
+function addSkill() {
+  const input = document.getElementById('skill-input');
+  if (input && input.value.trim()) {
+    window.skills.push(input.value.trim());
+    renderSkills();
+    input.value = '';
+    updatePreview();
+  }
+}
+
+function renderSkills() {
+  const container = document.getElementById('skills-list');
+  if (container) {
+    container.innerHTML = window.skills.map((s, i) => `
+      <div class="flex items-center justify-between bg-slate-800 px-3 py-2 rounded-lg">
+        <span>${s}</span>
+        <button onclick="removeSkill(${i})" class="text-red-400 hover:text-red-300">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeSkill(index) {
+  window.skills.splice(index, 1);
+  renderSkills();
+  updatePreview();
+}
+
+function addLanguage() {
+  const nameInput = document.getElementById('lang-name');
+  const levelInput = document.getElementById('lang-level');
+  if (nameInput && nameInput.value.trim()) {
+    window.languages.push({
+      name: nameInput.value.trim(),
+      level: levelInput ? levelInput.value.trim() : ''
+    });
+    renderLanguages();
+    nameInput.value = '';
+    if (levelInput) levelInput.value = '';
+    updatePreview();
+  }
+}
+
+function renderLanguages() {
+  const container = document.getElementById('languages-list');
+  if (container) {
+    container.innerHTML = window.languages.map((l, i) => `
+      <div class="flex items-center justify-between bg-slate-800 px-3 py-2 rounded-lg">
+        <span><strong>${l.name}</strong> - ${l.level}</span>
+        <button onclick="removeLanguage(${i})" class="text-red-400 hover:text-red-300">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeLanguage(index) {
+  window.languages.splice(index, 1);
+  renderLanguages();
+  updatePreview();
+}
+
+function addExperience() {
+  const company = document.getElementById('exp-company');
+  const role = document.getElementById('exp-role');
+  const year = document.getElementById('exp-year');
+  if (company && role && year && company.value.trim() && role.value.trim() && year.value.trim()) {
+    window.experience.push({ company: company.value.trim(), role: role.value.trim(), year: year.value.trim() });
+    renderExperience();
+    company.value = '';
+    role.value = '';
+    year.value = '';
+    updatePreview();
+  }
+}
+
+function renderExperience() {
+  const container = document.getElementById('experience-list');
+  if (container) {
+    container.innerHTML = window.experience.map((e, i) => `
+      <div class="flex items-center justify-between bg-slate-800 px-3 py-2 rounded-lg">
+        <span><strong>${e.role}</strong> at ${e.company} (${e.year})</span>
+        <button onclick="removeExperience(${i})" class="text-red-400 hover:text-red-300">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeExperience(index) {
+  window.experience.splice(index, 1);
+  renderExperience();
+  updatePreview();
+}
+
+function addProject() {
+  const nameInput = document.getElementById('project-name');
+  const descInput = document.getElementById('project-desc');
+  
+  if (nameInput && nameInput.value.trim()) {
+    window.projects.push({
+      name: nameInput.value.trim(),
+      desc: descInput ? descInput.value.trim() : ''
+    });
+    renderProjects();
+    nameInput.value = '';
+    if (descInput) descInput.value = '';
+    updatePreview();
+  }
+}
+
+function renderProjects() {
+  const container = document.getElementById('projects-list');
+  if (container) {
+    container.innerHTML = window.projects.map((p, i) => `
+      <div class="flex items-center justify-between bg-slate-800 px-3 py-2 rounded-lg">
+        <div>
+          <span class="font-semibold">${p.name}</span>
+          ${p.desc ? `<span class="text-gray-400 text-sm"> - ${p.desc.substring(0, 50)}${p.desc.length > 50 ? '...' : ''}</span>` : ''}
+        </div>
+        <button onclick="removeProject(${i})" class="text-red-400 hover:text-red-300">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeProject(index) {
+  window.projects.splice(index, 1);
+  renderProjects();
+  updatePreview();
+}
+
+// Store certificate images as base64
+window.certImages = window.certImages || {};
+
+function convertCertImageToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+  });
+}
+
+async function addCert() {
+  const nameInput = document.getElementById('cert-name');
+  const issuerInput = document.getElementById('cert-issuer');
+  const dateInput = document.getElementById('cert-date');
+  const credentialInput = document.getElementById('cert-credential');
+  const imageInput = document.getElementById('cert-image');
+  
+  if (nameInput && nameInput.value.trim()) {
+    let imageBase64 = null;
+    if (imageInput && imageInput.files[0]) {
+      imageBase64 = await convertCertImageToBase64(imageInput.files[0]);
+      const certIndex = window.certifications.length;
+      window.certImages[certIndex] = imageBase64;
+    }
+    
+    window.certifications.push({
+      name: nameInput.value.trim(),
+      issuer: issuerInput ? issuerInput.value.trim() : '',
+      date: dateInput ? dateInput.value.trim() : '',
+      credential: credentialInput ? credentialInput.value.trim() : '',
+      image: imageBase64
+    });
+    renderCerts();
+    nameInput.value = '';
+    if (issuerInput) issuerInput.value = '';
+    if (dateInput) dateInput.value = '';
+    if (credentialInput) credentialInput.value = '';
+    if (imageInput) imageInput.value = '';
+    updatePreview();
+  }
+}
+
+function renderCerts() {
+  const container = document.getElementById('certifications-list');
+  if (container) {
+    container.innerHTML = window.certifications.map((c, i) => `
+      <div class="flex items-center justify-between bg-slate-800 px-3 py-2 rounded-lg">
+        <div>
+          <span class="font-semibold">${c.name}</span>
+          ${c.issuer ? `<span class="text-gray-400 text-sm"> - ${c.issuer}</span>` : ''}
+          ${c.date ? `<span class="text-gray-500 text-sm"> (${c.date})</span>` : ''}
+          ${c.credential ? `<span class="text-blue-400 text-sm ml-2">🔗</span>` : ''}
+          ${c.image ? '<span class="text-green-400 text-sm ml-2">📷</span>' : ''}
+        </div>
+        <button onclick="removeCert(${i})" class="text-red-400 hover:text-red-300">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeCert(index) {
+  window.certifications.splice(index, 1);
+  renderCerts();
+  updatePreview();
+}
+
+function addEducation() {
+  const school = document.getElementById('edu-school');
+  const year = document.getElementById('edu-year');
+  const degree = document.getElementById('edu-degree');
+  if (school && year && degree && school.value.trim() && year.value.trim() && degree.value.trim()) {
+    window.education.push({ school: school.value.trim(), year: year.value.trim(), degree: degree.value.trim() });
+    renderEducation();
+    school.value = '';
+    year.value = '';
+    degree.value = '';
+    updatePreview();
+  }
+}
+
+function renderEducation() {
+  const container = document.getElementById('education-list');
+  if (container) {
+    container.innerHTML = window.education.map((e, i) => `
+      <div class="flex items-center justify-between bg-slate-800 px-3 py-2 rounded-lg">
+        <span><strong>${e.school}</strong> - ${e.year} - ${e.degree}</span>
+        <button onclick="removeEducation(${i})" class="text-red-400 hover:text-red-300">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeEducation(index) {
+  window.education.splice(index, 1);
+  renderEducation();
+  updatePreview();
+}
+
+// Make functions globally accessible
+window.addSkill = addSkill;
+window.addLanguage = addLanguage;
+window.addExperience = addExperience;
+window.addProject = addProject;
+window.addCert = addCert;
+window.addEducation = addEducation;
+window.removeSkill = removeSkill;
+window.removeLanguage = removeLanguage;
+window.removeExperience = removeExperience;
+window.removeProject = removeProject;
+window.removeCert = removeCert;
+window.removeEducation = removeEducation;
+window.renderSkills = renderSkills;
+window.renderLanguages = renderLanguages;
+window.renderExperience = renderExperience;
+window.renderProjects = renderProjects;
+window.renderCerts = renderCerts;
+window.renderEducation = renderEducation;
+</script>
+
+<!-- Then load script.js -->
+<script src="script.js"></script>
+<script>
+AOS.init();
+</script>
+</body>
+</html>
